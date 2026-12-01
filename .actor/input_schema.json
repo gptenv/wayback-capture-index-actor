@@ -1,0 +1,23 @@
+{
+  "title": "Find Wayback captures",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "url": {
+      "title": "Public page URL",
+      "type": "string",
+      "description": "Absolute HTTP or HTTPS URL to look up in the Wayback index.",
+      "editor": "textfield",
+      "prefill": "https://example.com/"
+    },
+    "limit": {
+      "title": "Maximum captures",
+      "type": "integer",
+      "description": "Maximum number of capture records to export.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 50
+    }
+  },
+  "required": ["url"]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "wayback-capture-index",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "apify": "3.8.0"
+  },
+  "overrides": {
+    "@crawlee/core": {
+      "minimatch": "11.0.9"
+    },
+    "apify-client": {
+      "proxy-agent": "8.0.3"
+    }
+  }
+}

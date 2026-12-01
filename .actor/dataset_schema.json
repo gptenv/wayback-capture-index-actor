@@ -1,0 +1,87 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "capturedAtUtc": {
+        "type": "string",
+        "description": "UTC timestamp as YYYYMMDDhhmmss.",
+        "pattern": "^[0-9]{14}$"
+      },
+      "originalUrl": {
+        "type": "string",
+        "description": "Original URL recorded in the capture index."
+      },
+      "replayUrl": {
+        "type": "string",
+        "description": "Wayback Machine replay URL for the capture."
+      },
+      "httpStatus": {
+        "type": "string",
+        "description": "HTTP status stored in the capture index.",
+        "pattern": "^[0-9]{3}$"
+      },
+      "mimeType": {
+        "type": "string",
+        "description": "Media type recorded in the capture index."
+      },
+      "sourceIndexUrl": {
+        "type": "string",
+        "description": "CDX request URL used to retrieve the row."
+      }
+    },
+    "required": [
+      "capturedAtUtc",
+      "originalUrl",
+      "replayUrl",
+      "httpStatus",
+      "mimeType",
+      "sourceIndexUrl"
+    ]
+  },
+  "views": {
+    "captures": {
+      "title": "Captures",
+      "transformation": {
+        "fields": [
+          "capturedAtUtc",
+          "originalUrl",
+          "replayUrl",
+          "httpStatus",
+          "mimeType",
+          "sourceIndexUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "capturedAtUtc": {
+            "label": "Captured at (UTC)",
+            "format": "text"
+          },
+          "originalUrl": {
+            "label": "Original URL",
+            "format": "link"
+          },
+          "replayUrl": {
+            "label": "Replay",
+            "format": "link"
+          },
+          "httpStatus": {
+            "label": "Indexed status",
+            "format": "text"
+          },
+          "mimeType": {
+            "label": "Media type",
+            "format": "text"
+          },
+          "sourceIndexUrl": {
+            "label": "Source query",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

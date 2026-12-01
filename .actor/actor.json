@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "wayback-capture-index",
+  "title": "Wayback Capture Index",
+  "description": "Search the Wayback Machine for captures of one public URL and export metadata and replay links.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
