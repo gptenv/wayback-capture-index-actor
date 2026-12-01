@@ -5,6 +5,7 @@ import { Actor, log } from "apify";
 const endpoint = new URL(
   "https://archivedotorg-mcp-unofficial.defcronyke.workers.dev/mcp",
 );
+const captureEvent = "capture-row";
 
 await Actor.main(async () => {
   const { url, limit = 10 } = (await Actor.getInput()) ?? {};
@@ -37,16 +38,25 @@ await Actor.main(async () => {
       throw new Error("The Wayback lookup returned an unexpected result.");
     }
     if (data.captures.length > 0) {
-      await Actor.pushData(data.captures.map((capture) => ({
+      const rows = data.captures.map((capture) => ({
         capturedAtUtc: capture.timestamp,
         originalUrl: capture.original,
         replayUrl: capture.replayUrl,
         httpStatus: capture.statuscode,
         mimeType: capture.mimetype,
         sourceIndexUrl: data.sourceUrl,
-      })));
+      }));
+      const { isPayPerEvent } = Actor.getChargingManager().getPricingInfo();
+      if (isPayPerEvent) {
+        const { chargedCount } = await Actor.pushData(rows, captureEvent);
+        log.info("Finished Wayback lookup", { exports: chargedCount });
+      } else {
+        await Actor.pushData(rows);
+        log.info("Finished Wayback lookup", { exports: rows.length });
+      }
+    } else {
+      log.info("Finished Wayback lookup", { exports: 0 });
     }
-    log.info("Finished Wayback lookup", { captures: data.captures.length });
   } finally {
     await client.close();
   }
